@@ -1,0 +1,73 @@
+{
+	"name": "n8n-nodes-eclyra",
+	"version": "0.3.1",
+	"description": "n8n community node + trigger for Eclyra: launch AI pentest campaigns, read findings, run retests, review remediation pull requests, and react to Eclyra events. Built on the shared @eclyra/client.",
+	"keywords": [
+		"n8n-community-node-package",
+		"n8n",
+		"eclyra",
+		"pentest",
+		"security",
+		"appsec",
+		"dast",
+		"soar",
+		"vulnerability"
+	],
+	"license": "MIT",
+	"homepage": "https://github.com/ECLYRA/eclyra-n8n",
+	"author": {
+		"name": "Eclyra / Eclyra",
+		"email": "contact@eclyra.dev",
+		"url": "https://eclyra.dev"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/ECLYRA/eclyra-n8n.git"
+	},
+	"bugs": {
+		"url": "https://github.com/ECLYRA/eclyra-n8n/issues"
+	},
+	"engines": {
+		"node": ">=20.15"
+	},
+	"main": "index.js",
+	"scripts": {
+		"build": "npx rimraf dist && tsc && node scripts/bundle.mjs && gulp build:icons",
+		"dev": "tsc --watch",
+		"format": "prettier nodes credentials --write",
+		"lint": "eslint nodes credentials package.json",
+		"lintfix": "eslint nodes credentials package.json --fix",
+		"test": "npm run test:unit",
+		"test:unit": "node test/unit.mjs"
+	},
+	"files": [
+		"dist",
+		"templates"
+	],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"credentials": [
+			"dist/credentials/EclyraApi.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/Eclyra/Eclyra.node.js",
+			"dist/nodes/EclyraTrigger/EclyraTrigger.node.js"
+		]
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	},
+	"devDependencies": {
+		"@eclyra/client": "^0.2.0",
+		"@types/node": "^20.19.43",
+		"@typescript-eslint/parser": "^7.15.0",
+		"esbuild": "^0.24.0",
+		"eslint": "^8.57.0",
+		"eslint-plugin-n8n-nodes-base": "^1.16.3",
+		"gulp": "^5.0.0",
+		"n8n-workflow": "*",
+		"prettier": "^3.3.2",
+		"rimraf": "^5.0.7",
+		"typescript": "^5.5.3"
+	}
+}
